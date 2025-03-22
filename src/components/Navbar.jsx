@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { HiX, HiMenu } from 'react-icons/hi';
 
 const Navbar = () => {
 
@@ -22,20 +23,52 @@ const Navbar = () => {
         
         {/* Nav Links */}
 
-        <div>
+        <div className='hidden md:flex items-center gap-10'>
             {
                 navLinks.map((link, index) => (
                     <a key={index} href={link.href} 
+                    onClick={() => setActiveLink(link.href)}
                     className={` text-sm font-medium relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-blue-600 after:transition-all after:duration-300 after:ease-in-out 
-                        ${activeLink === link.href ? 'text-gray-800 font-bold' : ''}`}>{link.label}</a>
+                        ${activeLink === link.href ? 'text-blue-600 after:w-full' : 'text-gray-600 hover:text-gray-900'}`}>{link.label}</a>
                 ))
             }
         </div>
 
         {/* Get is toutch button */}
+        <button className='hidden md:block bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors hover:shadow-lg hover:shadow-blue-200'>
+            <a href='#newsletter'>Schrijf je in!</a>
+        </button>
 
         {/* Hamburger Menu */}
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className='md:hidden p-2 rounded-full hover:bg-gray-100 transition-colors'>
+                {
+                    isMenuOpen ? <HiX className='size-6'/> : <HiMenu className='size-6'/>
+                }
+            </button>
          </div>
+        {/* Mobile Menu */}
+        <div>
+            {
+                isMenuOpen && (
+                    <div className='md:hidden bg-white border-t border-gray-100 py-4'>
+                        <div className='container mx-auto px-4 space-y-3'>
+                        {
+                            
+                            navLinks.map((link, index) => (
+                                <a key={index} 
+                                onClick={() => setActiveLink(link.href)}
+                                className={`block text-sm font-medium py-2
+                                    ${activeLink === link.href ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}`} href={link.href}>{link.label}</a>
+                            ))
+                        }
+                        <button className='w-full bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors hover:shadow-lg hover:shadow-blue-200'>
+                            <a href='#newsletter'>Schrijf je in!</a>
+                        </button>
+                    </div>
+                    </div>
+                )
+            }
+        </div>
     </nav>
   );
 }
