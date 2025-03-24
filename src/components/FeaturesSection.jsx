@@ -3,18 +3,21 @@ import React from "react";
 const features = [
   {
     icon: "🔍",
-    title: "Find out what you need",
-    description: "We present you a proposal and discuss nitty-gritty like",
+    title: "Vind uit wat je nodig hebt",
+    description:
+      "We helpen je met het vinden van de de beste oplossing, al is die onjuist",
   },
   {
     icon: "⚙️",
-    title: "Work out the details",
-    description: "Communication protocols apart from engagement models",
+    title: "Werk de details uit",
+    description:
+      "Commenucatie is key, we zorgen dat je altijd op de hoogte bent, ook op de noordpool",
   },
   {
     icon: "🚀",
-    title: "We get to work fast",
-    description: "Protocols apart from engage models, pricing billing",
+    title: "We gaan snel aan het werk",
+    description:
+      "We gaan snel aan het werk, maar niet te snel, want dan gaat ten koste van onze 8x pauzes per dag",
   },
 ];
 
