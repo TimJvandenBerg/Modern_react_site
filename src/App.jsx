@@ -1,4 +1,5 @@
 import "./App.css";
+import { Analytics } from "@vercel/analytics/react";
 import CompanyLogo from "./components/CompanyLogo";
 import FeaturesSection from "./components/FeaturesSection";
 import Footer from "./components/Footer";
@@ -29,6 +30,7 @@ function App() {
         <TestimonialSection />
         <NewsletterSection />
         <Footer />
+        <Analytics />
       </div>
     </main>
   );
