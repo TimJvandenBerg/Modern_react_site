@@ -36,7 +36,10 @@ const services = [
 const ServicesSection = () => {
   return (
     <section className="py-20 container mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-12 lg:gap-24">
+      <div
+        className="flex flex-col md:flex-row justify-between items-center gap-12 lg:gap-24"
+        id="services"
+      >
         {/* header */}
         <div className="md:w-1/3 w-full">
           <h2 className="text-3xl font-bold md:text-4xl mb-6 md:w-4/5">

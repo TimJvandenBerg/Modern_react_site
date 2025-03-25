@@ -3,7 +3,7 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
-import { fadeIn, textVariant } from "../assets/motion";
+import { fadeIn, textVariant } from "../utils/motion";
 
 const testimonials = [
   {

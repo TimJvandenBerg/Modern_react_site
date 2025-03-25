@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { HiX, HiMenu } from "react-icons/hi";
+import { motion } from "framer-motion";
+import { fadeIn } from "../utils/motion";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState("#home");
+  const [activeLink, setActiveLink] = useState("#");
   const navLinks = [
     { href: "#", label: "Home" },
     { href: "#about", label: "Over ons" },
@@ -12,7 +14,13 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm z-50 border-b border-gray-100 shadow-sm">
+    <motion.nav
+      variants={fadeIn("down", 0.2)}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true }}
+      className="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm z-50 border-b border-gray-100 shadow-sm"
+    >
       <div className="container mx-auto flex justify-between items-center py-4 sm:ps-6 lg:px-8 md:h-20 h-16">
         {/* Logo */}
         <div className="flex items-center cursor-pointer gap-1">
@@ -21,14 +29,13 @@ const Navbar = () => {
         </div>
 
         {/* Nav Links */}
-
         <div className="hidden md:flex items-center gap-10">
           {navLinks.map((link, index) => (
             <a
               key={index}
               href={link.href}
               onClick={() => setActiveLink(link.href)}
-              className={` text-sm font-medium relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-blue-600 after:transition-all after:duration-300 after:ease-in-out 
+              className={`text-sm font-medium relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-blue-600 after:transition-all after:duration-300 after:ease-in-out 
                         ${
                           activeLink === link.href
                             ? "text-blue-600 after:w-full"
@@ -40,7 +47,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Get is toutch button */}
+        {/* Get in touch button */}
         <button className="hidden md:block bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors hover:shadow-lg hover:shadow-blue-200">
           <a href="#newsletter">Schrijf je in!</a>
         </button>
@@ -65,7 +72,10 @@ const Navbar = () => {
               {navLinks.map((link, index) => (
                 <a
                   key={index}
-                  onClick={() => setActiveLink(link.href)}
+                  onClick={() => {
+                    setActiveLink(link.href);
+                    setIsMenuOpen(false);
+                  }}
                   className={`block text-sm font-medium py-2
                                     ${
                                       activeLink === link.href
@@ -77,14 +87,18 @@ const Navbar = () => {
                   {link.label}
                 </a>
               ))}
-              <button className="w-full bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors hover:shadow-lg hover:shadow-blue-200">
+              <button
+                className="w-full bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-medium hover:bg-blue-700 transition-colors hover:shadow-lg hover:shadow-blue-200"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 <a href="#newsletter">Schrijf je in!</a>
               </button>
             </div>
           </div>
         )}
       </div>
-    </nav>
+    </motion.nav>
   );
 };
+
 export default Navbar;
